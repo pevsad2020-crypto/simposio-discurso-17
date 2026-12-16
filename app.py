@@ -196,22 +196,6 @@ def guardar():
         sb.table("discursos_bosquejo").update(datos).eq("id", item_id).execute()
     else:
         sb.table("discursos_bosquejo").insert(datos).execute()
-@app.route("/guardar", methods=["POST"])
-def guardar():
-    datos = {
-        "orden": int(request.form.get("orden", 1)),
-        "seccion": request.form.get("seccion", "").strip(),
-        "minutos": int(request.form.get("minutos", 4)),
-        "punto_sobresaliente": request.form.get("punto_sobresaliente", "").strip(),
-        "texto_biblico": request.form.get("texto_biblico", "").strip(),
-        "aplicacion_congregacion": request.form.get("aplicacion_congregacion", "").strip(),
-        "notas_orador": request.form.get("notas_orador", "").strip(),
-    }
-    item_id = request.form.get("id", "").strip()
-    if item_id:
-        sb.table("discursos_bosquejo").update(datos).eq("id", item_id).execute()
-    else:
-        sb.table("discursos_bosquejo").insert(datos).execute()
     return redirect(url_for("index"))
 
 @app.route("/eliminar/<int:item_id>", methods=["POST"])
